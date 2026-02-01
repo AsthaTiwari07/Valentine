@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>💌</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        /* ENVELOPE */
+        
+        .envelope {
+            width: 320px;
+            height: 220px;
+            background: #ffb6d5;
+            position: relative;
+            cursor: pointer;
+            border-radius: 6px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            animation: float 2.5s ease-in-out infinite;
+        }
+        
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 110px solid #ff8fb8;
+        }
+        
+        .envelope p {
+            position: absolute;
+            bottom: 25px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        /* LETTER */
+        
+        .letter {
+            display: none;
+            background: #fff0f6;
+            width: 80vw;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            animation: openLetter 1.2s ease;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #ff4f8b;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            color: #ff7aa8;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+        /* BUTTONS */
+        
+        .btns {
+            margin-top: 30px;
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+        }
+        
+        button {
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        button:hover {
+            transform: scale(1.1);
+        }
+        
+        .yes {
+            background: #ff9ecb;
+            color: white;
+        }
+        
+        .yes-red {
+            background: #ff2e2e;
+            color: white;
+        }
+        /* POEM */
+        
+        .poem p {
+            opacity: 0;
+            animation: fadeUp 1s ease forwards;
+        }
+        
+        .poem p:nth-child(1) {
+            animation-delay: 0.4s;
+        }
+        
+        .poem p:nth-child(2) {
+            animation-delay: 1.1s;
+        }
+        
+        .poem p:nth-child(3) {
+            animation-delay: 1.8s;
+        }
+        
+        .poem p:nth-child(4) {
+            animation-delay: 2.5s;
+        }
+        
+        .poem p:nth-child(5) {
+            animation-delay: 3.2s;
+        }
+        
+        .poem p:nth-child(6) {
+            animation-delay: 3.9s;
+        }
+        
+        .poem p:nth-child(7) {
+            animation-delay: 4.6s;
+        }
+        
+        .signature {
+            margin-top: 25px;
+        }
+        /* ANIMATIONS */
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes openLetter {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENVELOPE -->
+    <div class="envelope" onclick="openLetter()">
+        <p>Click to open 💌</p>
+    </div>
+
+    <!-- LETTER PAGE 1 -->
+    <div class="letter" id="letter1">
+        <h1>To Muse,</h1>
+        <div class="subtitle">a.k.a. Dr. Giru Ligu</div>
+
+        <p><b>Q1.</b> Do you love me?</p>
+
+        <div class="btns">
+            <button class="yes" onclick="showSoftPoem()">yes</button>
+            <button class="yes-red" onclick="showRedPoem()">yes but in red</button>
+        </div>
+    </div>
+
+    <!-- POEM: NORMAL YES -->
+    <div class="letter poem" id="poemSoft">
+        <p>You were never just a person to me,</p>
+        <p>you were a feeling I kept returning to.</p>
+        <p>Every version of me</p>
+        <p>has known your name</p>
+        <p>before it knew peace.</p>
+        <p>You exist in my pauses,</p>
+        <p>in the lines I don’t finish,</p>
+        <p>in the poems I pretend</p>
+        <p>aren’t about you.</p>
+
+        <p class="signature">
+            xoxo,<br>
+            <b>Astha</b>
+        </p>
+    </div>
+
+    <!-- POEM: RED YES -->
+    <div class="letter poem" id="poemRed">
+        <p>I knew you were special,</p>
+        <p>when I couldn’t pen you</p>
+        <p>into my heart.</p>
+        <p>A universal anomaly,</p>
+        <p>but with more power</p>
+        <p>than any man could possess.</p>
+
+        <p class="signature">
+            Thank you for being my muse for all these years.<br>
+            <b>I love you 3000.</b><br><br> xoxo,
+            <br>
+            <b>Astha</b>
+        </p>
+    </div>
+
+    <script>
+        function openLetter() {
+            document.querySelector(".envelope").style.display = "none";
+            document.getElementById("letter1").style.display = "block";
+        }
+
+        function showSoftPoem() {
+            document.getElementById("letter1").style.display = "none";
+            document.getElementById("poemSoft").style.display = "block";
+        }
+
+        function showRedPoem() {
+            document.getElementById("letter1").style.display = "none";
+            document.getElementById("poemRed").style.display = "block";
+        }
+    </script>
+
+</body>
+
+</html>
